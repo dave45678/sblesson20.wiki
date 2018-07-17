@@ -28,12 +28,15 @@ Note that the matchers are considered in order. Therefore, the following is inva
  http.authorizeRequests().antMatchers("/**").hasRole("USER").antMatchers("/admin/**").hasRole("ADMIN")
 ```
  
-### httpBasic
+## httpBasic
 Configures HTTP Basic authentication. HTTP Basic authentication (BA) implementation is the simplest technique for enforcing access controls to web resources because it does not require cookies, session identifiers, or login pages; rather, HTTP Basic authentication uses standard fields in the HTTP header, removing the need for handshakes.
 
 ```java
 http.authorizeRequests().antMatchers("/**").hasRole("USER").and().httpBasic();
 ```
+## formLogin
+Specifies to support form based authentication. If loginPage(String) is not specified a default login page will be generated.
+
 
 
 Source: https://docs.spring.io/spring-security/site/docs/4.2.4.RELEASE/apidocs/org/springframework/security/config/annotation/web/builders/HttpSecurity.html
