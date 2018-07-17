@@ -1,4 +1,5 @@
-### Method Chaining - a common syntax for invoking multiple method calls in object-oriented programming. Each method returns an object. Calls are chained together in a single statement without requiring variables to store intermediate results.
+### Method Chaining 
+a common syntax for invoking multiple method calls in object-oriented programming. Each method returns an object. Calls are chained together in a single statement without requiring variables to store intermediate results.
 
 ## antMatcher 
 * Allows configuring the HttpSecurity to only be invoked when matching the provided ant pattern.
