@@ -1,0 +1,30 @@
+Method Chaining 
+
+## antMatcher 
+* Allows configuring the HttpSecurity to only be invoked when matching the provided ant pattern.
+
+#### Ant Pattern Matcher
+PathMatcher implementation for Ant-style path patterns.
+Part of this mapping code has been kindly borrowed from Apache Ant.
+```console
+The mapping matches URLs using the following rules:
+? matches one character
+* matches zero or more characters
+** matches zero or more directories in a path
+{spring:[a-z]+} matches the regexp [a-z]+ as a path variable named "spring"
+```
+## authorizeRequests
+
+The most basic example is to configure all URLs to require the role "ROLE_USER". The configuration below requires authentication to every URL and will grant access to both the user "admin" and "user".
+```java
+@Override
+        protected void configure(HttpSecurity http) throws Exception {
+                http.authorizeRequests().antMatchers("/admin/**").hasRole("ADMIN")
+                                .antMatchers("/**").hasRole("USER").and().formLogin();
+        }
+```
+Note that the matchers are considered in order. Therefore, the following is invalid because the first matcher matches every request and will never get to the second mapping:
+```java
+ http.authorizeRequests().antMatchers("/**").hasRole("USER").antMatchers("/admin/**").hasRole("ADMIN")
+```
+ 
